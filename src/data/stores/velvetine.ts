@@ -23,6 +23,7 @@ export const velvetine: Store = {
     fontDisplay: "dmserif",
     fontBody: "dm",
     radius: "20px",
+    accentOnDark: "#df467e", motion: "glam", imgFilter: "saturate(1.08) contrast(1.03)",
     hero: "poster",
     header: "bold",
     card: "soft",
