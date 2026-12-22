@@ -19,7 +19,16 @@ const I = {
 export function Header({ store }: { store: Store }) {
   const { count, setDrawerOpen, wishlist } = useCart();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === `/${store.slug}`;
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.72);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
   const b = `/${store.slug}`;
   const links = [
     ["Shop", `${b}/shop`],
@@ -33,8 +42,8 @@ export function Header({ store }: { store: Store }) {
   );
   return (
     <>
-      <div className="announce">{store.announcement}</div>
-      <header className={`header ${store.theme.header}`}>
+      {!isHome && <div className="announce">{store.announcement}</div>}
+      <header className={`header ${store.theme.header} ${isHome ? `overlay ${scrolled ? "solid" : ""}` : ""}`}>
         <div className="wrap header-in">
           <button className="icon-btn burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? I.close : I.menu}</button>
           {nav(links.slice(0, 5), "Primary")}

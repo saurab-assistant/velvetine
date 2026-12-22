@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const dmserif = DM_Serif_Display({ subsets: ["latin"], weight: ["400"], variable: "--f-dmserif", display: "swap" });
+const dmserif = DM_Serif_Display({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"], variable: "--f-dmserif", display: "swap" });
 const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--f-dm", display: "swap" });
 
 const vars = [dmserif, dm].map(f => f.variable).join(" ");

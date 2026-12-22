@@ -11,19 +11,19 @@ export const velvetine: Store = {
   freeShipOver: 50,
   shipFlat: 6,
   theme: {
-    bg: "#fff5f0",
+    bg: "#fff7f0",
     surface: "#ffffff",
     ink: "#2b0a14",
-    muted: "#8a6470",
-    accent: "#d81b60",
+    muted: "#7a4556",
+    accent: "#b3123f",
     accentInk: "#ffffff",
-    line: "#f3d9e2",
+    line: "#eed3dc",
     dark: "#2b0a14",
     darkInk: "#ffe9f1",
     fontDisplay: "dmserif",
     fontBody: "dm",
-    radius: "20px",
-    accentOnDark: "#df467e", motion: "glam", imgFilter: "saturate(1.08) contrast(1.03)",
+    radius: "6px",
+    accentOnDark: "#ff7ba3", motion: "glam", imgFilter: "saturate(1.08) contrast(1.03)",
     hero: "poster",
     header: "bold",
     card: "soft",
@@ -36,7 +36,7 @@ export const velvetine: Store = {
     sub: "High-pigment lipstick, skin-true foundation and a palette built for real mornings — formulated to go on in minutes and stay put through the whole day.",
     cta: "Shop the edit",
     ctaHref: "/velvetine/shop",
-    image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80",
+    image: "/img/hero.webp",
     image2: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
   },
   story: {
@@ -47,7 +47,7 @@ export const velvetine: Store = {
       "When we opened our own studio, we kept the backstage rule: every formula has to survive a full working day, photograph honestly in daylight, and come off without a fight at midnight. That means pigment loads most brands would call excessive, bases built on weightless gels rather than heavy waxes, and shade ranges tested on real skin in real light — never just on a lab bench.",
       "Today Velvetine is still independently owned, still mixed in small runs, and still tested first by the artists who asked for it. We would rather launch one perfect red than twelve almost-reds, and we would rather tell you a shade will not suit you than sell it to you twice.",
     ],
-    image: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=1200&q=80",
+    image: "/img/atelier.webp",
     stats: [
       { value: "40", label: "Foundation shades, three undertones" },
       { value: "12h", label: "Wear-tested colour, no touch-ups" },
@@ -70,19 +70,19 @@ export const velvetine: Store = {
       slug: "lips",
       name: "Lips",
       tagline: "Lipstick, gloss and liner in shades mixed like paint, not guessed like trends.",
-      image: "https://images.unsplash.com/photo-1571875257727-256c39da42af?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/lips.webp",
     },
     {
       slug: "complexion",
       name: "Complexion",
       tagline: "Foundation, primer, blush and setting spray for skin that still looks like skin.",
-      image: "https://images.unsplash.com/photo-1607602132700-068258431c6c?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/complexion.webp",
     },
     {
       slug: "eyes",
       name: "Eyes",
       tagline: "Mascara, liner, brow and the palette our artists refuse to travel without.",
-      image: "https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/eyes.webp",
     },
   ],
   products: [
@@ -99,7 +99,7 @@ export const velvetine: Store = {
       description: "Our founding formula: a pigment-dense matte lipstick suspended in a conditioning gel so it glides on like a balm and sets to a soft-focus velvet. It holds through coffee, lunch and the commute home, then removes cleanly with any oil cleanser. The weighted metal case is refillable for life.",
       details: ["Full opacity in a single swipe", "12-hour wear, transfer-resistant once set", "Conditioning gel base — no tight, dry finish", "Refillable weighted case; refills $22"],
       images: [
-        "https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?auto=format&fit=crop&w=1200&q=80",
+        "/img/velvet-matte-lipstick.webp",
         "https://images.unsplash.com/photo-1571875257727-256c39da42af?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [
@@ -121,7 +121,7 @@ export const velvetine: Store = {
       description: "A serum-weight foundation with a flexible film that moves with your face instead of settling into it. Forty shades across warm, cool and olive undertones, each wear-tested in daylight and flash. Build from sheer to full without the mask effect — it layers over itself, not against itself.",
       details: ["40 shades, 3 undertone families", "Medium coverage, builds to full", "Dewy-natural finish, never greasy", "Glass bottle with metered pump, 30ml"],
       images: [
-        "https://images.unsplash.com/photo-1607602132700-068258431c6c?auto=format&fit=crop&w=1200&q=80",
+        "/img/second-skin-foundation.webp",
         "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [
@@ -142,7 +142,7 @@ export const velvetine: Store = {
       description: "Flush Cloud starts as a whipped cream and sets to a breathable powder, so it blends over foundation without lifting it and never looks powdery on dry skin. The pigment is sheer-buildable: one tap for a walk-in-the-cold flush, two for full editorial colour.",
       details: ["Cream-to-powder, zero fallout", "Blends over liquid or powder base", "Sheer-buildable pigment", "Mirror compact, 5g"],
       images: [
-        "https://images.unsplash.com/photo-1503236823255-94609f598e71?auto=format&fit=crop&w=1200&q=80",
+        "/img/flush-cloud-blush.webp",
         "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [
@@ -185,7 +185,7 @@ export const velvetine: Store = {
       description: "The palette our founder mixed for backstage kits, now in a refillable weighted case. Twelve shades run from bone to espresso with the warm and cool transitions most palettes forget, in a pressed formula that blends without fallout. Every pan is replaceable, so the shade you hit pan on is the only one you rebuy.",
       details: ["12 shades: 7 matte, 4 satin, 1 shimmer", "Minimal fallout, maximum blend", "Refillable pans, $9 each", "Full-size mirror, magnetic closure"],
       images: [
-        "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1200&q=80",
+        "/img/dressing-room-palette.webp",
         "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=80",
       ],
       variants: [
