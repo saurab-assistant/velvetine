@@ -12,8 +12,10 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92) return;
     setArmed(true);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
-    io.observe(el); return () => io.disconnect();
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.05, rootMargin: "240px 0px 240px 0px" });
+    io.observe(el);
+    const fallback = setTimeout(() => el.classList.add("in"), 1600);
+    return () => { io.disconnect(); clearTimeout(fallback); };
   }, []);
   return <div ref={ref} className={`${armed ? "reveal" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
 }

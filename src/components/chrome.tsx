@@ -19,46 +19,41 @@ const I = {
 export function Header({ store }: { store: Store }) {
   const { count, setDrawerOpen, wishlist } = useCart();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === `/${store.slug}`;
-  useEffect(() => {
-    if (!isHome) return;
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.72);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
   const b = `/${store.slug}`;
-  const links = [
-    ["Shop", `${b}/shop`],
-    ...store.collections.map(c => [c.name, `${b}/collections/${c.slug}`] as [string, string]),
-    ["About", `${b}/about`], ["Journal", `${b}/journal`], ["Contact", `${b}/contact`],
-  ] as [string, string][];
-  const nav = (items: [string, string][], label: string) => (
-    <nav className="nav" aria-label={label}>
-      {items.map(([t, h]) => <Link key={h} className={`navlink ${pathname === h ? "active" : ""}`} aria-current={pathname === h ? "page" : undefined} href={h}>{t}</Link>)}
-    </nav>
-  );
+  const families = [
+    ["Shade Wall", `${b}#shade-wall`, "#A4133C"],
+    ["Lips", `${b}/collections/lips`, "#D90452"],
+    ["Complexion", `${b}/collections/complexion`, "#E8A87C"],
+    ["Eyes", `${b}/collections/eyes`, "#CDB4DB"],
+    ["Shop all", `${b}/shop`, "#FFF1E6"],
+    ["Journal", `${b}/journal`, "#FFB4A2"],
+    ["About", `${b}/about`, "#8E5A6B"],
+  ] as [string, string, string][];
   return (
     <>
-      {!isHome && <div className="announce">{store.announcement}</div>}
-      <header className={`header ${store.theme.header} ${isHome ? `overlay ${scrolled ? "solid" : ""}` : ""}`}>
+      <div className="announce">{store.announcement}</div>
+      <header className="header vv-header">
         <div className="wrap header-in">
           <button className="icon-btn burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? I.close : I.menu}</button>
-          {nav(links.slice(0, 5), "Primary")}
-          <Link className="logo" href={b}>{store.brand}</Link>
+          <Link className="logo vv-logo" href={b}>VELVETINE<span>matte lip studio</span></Link>
+          <nav className="nav vv-nav" aria-label="Primary">
+            {families.map(([t, h, c]) => (
+              <Link key={h} className={`navlink ${pathname === h ? "active" : ""}`} href={h}>
+                <i style={{ background: c }} aria-hidden="true" />{t}
+              </Link>
+            ))}
+          </nav>
           <div className="header-icons">
-            {nav(links.slice(5), "Secondary")}
             <Link className="icon-btn" href={`${b}/search`} aria-label="Search">{I.search}</Link>
             <Link className="icon-btn" href={`${b}/wishlist`} aria-label={`Wishlist, ${wishlist.length} items`}>{I.heart}{wishlist.length > 0 && <span className="cart-count" key={wishlist.length}>{wishlist.length}</span>}</Link>
             <button className="icon-btn" onClick={() => setDrawerOpen(true)} aria-label={`Open cart, ${count} items`}>{I.bag}{count > 0 && <span className="cart-count pop" key={count}>{count}</span>}</button>
           </div>
         </div>
         <div className={`wrap mobile-nav ${open ? "open" : ""}`}>
-          {links.map(([t, h]) => <Link key={h} className="navlink" href={h} onClick={() => setOpen(false)}>{t}</Link>)}
+          {families.map(([t, h, c]) => <Link key={h} className="navlink" href={h} onClick={() => setOpen(false)}><i style={{ background: c }} aria-hidden="true" />{t}</Link>)}
           <Link className="navlink" href={`${b}/faq`} onClick={() => setOpen(false)}>FAQ</Link>
-          <Link className="navlink" href="/" onClick={() => setOpen(false)}>← All 10 stores</Link>
+          <Link className="navlink" href={`${b}/contact`} onClick={() => setOpen(false)}>Contact</Link>
         </div>
       </header>
     </>
@@ -183,11 +178,11 @@ export function Toast() {
 export function Footer({ store }: { store: Store }) {
   const b = `/${store.slug}`;
   return (
-    <footer className="footer">
+    <footer className="footer vv-footer">
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <Link className="logo" href={b}>{store.brand}</Link>
+            <Link className="logo vv-logo" href={b}>VELVETINE<span>pigment is the point</span></Link>
             <p className="brand-blurb">{store.tagline}</p>
             <p className="brand-blurb">{store.contact.email}<br />{store.contact.phone}</p>
           </div>

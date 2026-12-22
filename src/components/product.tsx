@@ -8,12 +8,17 @@ import { useCart } from "../lib/cart";
 import { money, stars } from "../lib/format";
 import { variantPrice } from "../lib/pricing";
 import { Reveal } from "./ui";
+import { LIP_SHADES, profileLine, useShade } from "../lib/shades";
+import { ShadeDots } from "./shade-wall";
 
 const needsChoice = (p: Product) =>
   p.variants.some(v => v.options.length > 1 && /size|shade|ring|fit|length/i.test(v.name));
 
 export function ProductCard({ store, product, delay = 0 }: { store: Store; product: Product; delay?: number }) {
   const { add, toggleWish, isWished, showToast } = useCart();
+  const { profile } = useShade();
+  const line = profileLine(product.slug, profile);
+  const shadeVariant = product.variants.find(v => v.name === "Shade");
   const wished = isWished(product.slug);
   const [added, setAdded] = useState(false);
   const [choosing, setChoosing] = useState(false);
@@ -41,7 +46,7 @@ export function ProductCard({ store, product, delay = 0 }: { store: Store; produ
 
   return (
     <Reveal delay={delay}>
-      <article ref={cardRef} className={`card ${store.theme.card}`}>
+      <article ref={cardRef} className={`card vv-card ${store.theme.card}`}>
         <div className="card-img">
           <Link href={`/${store.slug}/products/${product.slug}`} aria-label={product.name}>
             <Image className="img-a" src={product.images[0]} alt={product.name} fill sizes="(max-width:720px) 50vw, 25vw" />
@@ -80,9 +85,13 @@ export function ProductCard({ store, product, delay = 0 }: { store: Store; produ
         </div>
         <div className="card-body">
           <div>
-            <p className="cat">{store.collections.find(c => c.slug === product.collection)?.name || product.collection}</p>
+            <p className="cat">{store.collections.find(c => c.slug === product.collection)?.name || product.collection}{shadeVariant ? ` · ${shadeVariant.options.length} shades` : ""}</p>
             <h3><Link href={`/${store.slug}/products/${product.slug}`}>{product.name}</Link></h3>
-            <p className="rating" aria-label={`Rated ${product.rating} of 5`}>{stars(product.rating)} <span>({product.reviews})</span></p>
+            {product.slug === "velvet-matte-lipstick"
+              ? <><ShadeDots shades={LIP_SHADES} label="24 lip shades on the Shade Wall" /><p className="vv-card-shades">09 Magenta Mood · 22 Curtain Call · 08 Plum Noir +21</p></>
+              : shadeVariant && <p className="vv-card-shades">{shadeVariant.options.slice(0, 3).join(" · ")}{shadeVariant.options.length > 3 ? ` +${shadeVariant.options.length - 3}` : ""}</p>}
+            <p className="rating" aria-label={`Rated ${product.rating} of 5`}>{stars(product.rating)} <span>{product.rating} ({product.reviews})</span></p>
+            {line && <p className="vv-profile-line">{line}</p>}
           </div>
           <p className="price">{product.compareAt && <s>{money(product.compareAt)}</s>}{money(product.price)}</p>
         </div>
@@ -93,10 +102,12 @@ export function ProductCard({ store, product, delay = 0 }: { store: Store; produ
 
 type Sort = "featured" | "price-asc" | "price-desc" | "rating" | "name";
 export function ShopGrid({ store, products, showCollections = true }: { store: Store; products: Product[]; showCollections?: boolean }) {
+  const { profile, shade } = useShade();
   const [facet, setFacet] = useState<string>("All");
   const [collection, setCollection] = useState<string>("All");
   const [sort, setSort] = useState<Sort>("featured");
   const [maxPrice, setMaxPrice] = useState<number>(Math.max(...products.map(p => p.price)));
+  const [showFilters, setShowFilters] = useState(false);
   const cap = Math.max(...products.map(p => p.price));
   const min = Math.min(...products.map(p => p.price));
 
@@ -116,6 +127,17 @@ export function ShopGrid({ store, products, showCollections = true }: { store: S
   const gridKey = `${facet}|${collection}|${sort}|${maxPrice >= cap ? "all" : maxPrice}`;
   return (
     <div>
+      {profile.set && (
+        <p className="vv-shop-profile" role="status">
+          <span className="vv-add-dot" style={{ background: shade.hex }} aria-hidden="true" />
+          Shopping for your shade — <b>{shade.no} {shade.name}</b>. Cards below are restated for your tone and undertone.
+          <Link href={`/${store.slug}#shade-wall`}>Adjust on the Shade Wall →</Link>
+        </p>
+      )}
+      <button className="vv-filter-toggle" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
+        Filter &amp; sort {showFilters ? "−" : "+"}<span>{list.length} products</span>
+      </button>
+      <div className={`vv-shop-controls ${showFilters ? "open" : ""}`}>
       <div className="toolbar">
         <div className="chips" role="group" aria-label="Filter by type">
           {["All", ...store.filters.filter(f => products.some(p => p.tags.includes(f)))].map(f => (
@@ -144,6 +166,7 @@ export function ShopGrid({ store, products, showCollections = true }: { store: S
         </label>
         <span className="muted" role="status">{list.length} of {products.length} products</span>
         {(facet !== "All" || collection !== "All" || maxPrice < cap) && <button className="link-arrow" onClick={reset}>Clear filters</button>}
+      </div>
       </div>
       {list.length === 0 ? (
         <div className="empty"><h3>Nothing matches those filters</h3><p>Try widening the price or clearing a filter.</p>

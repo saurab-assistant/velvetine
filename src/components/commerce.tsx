@@ -7,13 +7,27 @@ import { useCart } from "../lib/cart";
 import { money, stars } from "../lib/format";
 import { variantPrice } from "../lib/pricing";
 import { ProductCard } from "./product";
+import { LIP_SHADES, SKIN_TONES, readsOn, shadeLabel, tileInk, useShade } from "../lib/shades";
 
 
 export function PdpBuy({ store, product }: { store: Store; product: Product }) {
   const { add, toggleWish, isWished, showToast } = useCart();
+  const { profile, update, shade: profileShade } = useShade();
   const [img, setImg] = useState(0);
   const [qty, setQtyLocal] = useState(1);
-  const [sel, setSel] = useState<string[]>(product.variants.map(v => v.options[0]));
+  const [sel, setSel] = useState<string[]>(product.variants.map(v => product.slug === "velvet-matte-lipstick" && v.name === "Shade" ? "09 Magenta Mood" : v.options[0]));
+  const [profileApplied, setProfileApplied] = useState(false);
+  useEffect(() => {
+    if (profileApplied || !profile.set) return;
+    setSel(prev => prev.map((cur, i) => {
+      const v = product.variants[i];
+      if (product.slug === "velvet-matte-lipstick" && v.name === "Shade") return shadeLabel(profileShade);
+      if (product.slug === "dressing-room-palette" && v.name === "Shade")
+        return profile.undertone === "cool" ? "Cool Dressing Room" : profile.undertone === "warm" ? "Warm Dressing Room" : "Rose Dressing Room";
+      return cur;
+    }));
+    setProfileApplied(true);
+  }, [profile.set, profile.undertone, profileShade, product.slug, product.variants, profileApplied]);
   const [added, setAdded] = useState(false);
   const [zoom, setZoom] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");
@@ -29,7 +43,7 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
 
   useEffect(() => {
     const el = buyRef.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
+    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting), { threshold: 0 });
     io.observe(el); return () => io.disconnect();
   }, []);
 
@@ -75,10 +89,40 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
         {product.variants.map((v, vi) => (
           <fieldset className="variant-group" key={v.name} style={{ border: "none" }}>
             <legend className="vlabel">{v.name}: <span>{sel[vi]}</span></legend>
-            <div className="opts">{v.options.map(o => (
-              <button key={o} className={`opt ${sel[vi] === o ? "on" : ""}`} aria-pressed={sel[vi] === o}
-                onClick={() => setSel(sel.map((x, i) => i === vi ? o : x))}>{o}</button>
-            ))}</div>
+            {product.slug === "velvet-matte-lipstick" && v.name === "Shade" ? (
+              <>
+                <div className="vv-pdp-shades" role="listbox" aria-label="Choose your shade">
+                  {LIP_SHADES.map(sh => (
+                    <button key={sh.no} role="option" aria-selected={sel[vi] === shadeLabel(sh)}
+                      className={`vv-pdp-shade ${sel[vi] === shadeLabel(sh) ? "on" : ""}`}
+                      style={{ background: sh.hex, color: tileInk(sh.hex) }} title={shadeLabel(sh)}
+                      aria-label={`Shade ${shadeLabel(sh)}, ${sh.undertone} undertone`}
+                      onClick={() => { setSel(sel.map((x, i) => i === vi ? shadeLabel(sh) : x)); update({ shadeNo: sh.no }); }}>
+                      <span>{sh.no}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="vv-pdp-reads">
+                  {(() => { const sh = LIP_SHADES.find(x => shadeLabel(x) === sel[vi]) || profileShade;
+                    return <>{sh.note} <b>{readsOn(sh, SKIN_TONES[profile.tone])}</b> Finish: {sh.finish.toLowerCase()} · wear {sh.wear} · {sh.undertone} undertone.</>; })()}
+                </p>
+                <div className="vv-strip vv-strip-sm" aria-label="Your skin tone">
+                  {SKIN_TONES.map((t, i) => (
+                    <button key={t.label} className={`vv-tone ${i === profile.tone ? "on" : ""}`}
+                      style={{ background: t.hex }} aria-pressed={i === profile.tone}
+                      aria-label={`Skin tone ${t.label}`} onClick={() => update({ tone: i })}>
+                      <i style={{ background: (LIP_SHADES.find(x => shadeLabel(x) === sel[vi]) || profileShade).hex }} aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+                <p className="vv-strip-label">On <b>{SKIN_TONES[profile.tone].label}</b> skin — tap to change tone. <Link href={`/${store.slug}#shade-wall`}>Open the Shade Wall →</Link></p>
+              </>
+            ) : (
+              <div className="opts">{v.options.map(o => (
+                <button key={o} className={`opt ${sel[vi] === o ? "on" : ""}`} aria-pressed={sel[vi] === o}
+                  onClick={() => setSel(sel.map((x, i) => i === vi ? o : x))}>{o}</button>
+              ))}</div>
+            )}
           </fieldset>
         ))}
         <div className="qty-row" ref={buyRef}>
@@ -96,15 +140,15 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
         </div>
         <div className="trust">
           <div><b>Free shipping</b>Orders over {money(store.freeShipOver)} · arrives in 3–5 business days</div>
-          <div><b>60-day returns</b>Free, no-questions returns within 60 days</div>
+          <div><b>Shade-match guarantee</b>Lipstick exchange within 30 days, even opened; foundation sample vial in every order</div>
           <div><b>Secure checkout</b>Demo checkout, no real charge</div>
         </div>
         <ul className="details-list">{product.details.map(d => <li key={d}>{d}</li>)}</ul>
       </div>
       {showBar && <div className="sticky-atc show">
         <div className="sticky-atc-in wrap">
-          <div className="sticky-meta"><b>{product.name}</b><span>{money(unitPrice)}</span></div>
-          <button className={`btn accent ${added ? "added" : ""}`} onClick={doAdd}>{added ? "Added ✓" : "Add to cart"}</button>
+          <div className="sticky-meta"><b>{product.name}</b><span>{sel[0]} · {money(unitPrice)}</span></div>
+          <button className={`btn accent ${added ? "added" : ""}`} onClick={doAdd}>{added ? "Added ✓" : `Add ${sel[0]} — ${money(unitPrice)}`}</button>
         </div>
       </div>}
     </div>
