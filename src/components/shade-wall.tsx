@@ -36,22 +36,22 @@ export function ShadeWall({ price = 32 }: { price?: number }) {
   const addShade = () => {
     add({
       slug: "velvet-matte-lipstick", name: "Velvet Matte Lipstick", price,
-      image: "/img/vv-lipstick.webp",
+      image: "/img/lx-hero.webp",
       variant: `Shade: ${shadeLabel(shade)} · Size: Full size 3.5g`,
     });
     setAdded(true); setTimeout(() => setAdded(false), 1800);
   };
 
   return (
-    <section className="vv-wall" id="shade-wall" aria-label="The Shade Wall">
+    <section className="vv-wall" id="shade-wall" aria-label="The shade library">
       <div className="wrap">
         <div className="vv-wall-head">
           <div>
-            <p className="vv-kicker light">The Shade Wall</p>
-            <h2 className="vv-h2 light">Twenty-four pigments.<br />One is <em>yours.</em></h2>
+            <p className="vv-kicker">The shade library</p>
+            <h2 className="vv-h2">Twenty-four shades.<br /><em>One is yours.</em></h2>
           </div>
           <p className="vv-wall-intro">
-            Tap a shade, then scrub it across skin tones. Set your undertone once —
+            Choose a shade, then see it across skin tones. Set your undertone once —
             we&rsquo;ll remember it on every card and product page, so the shade you
             fall for here is the shade that arrives.
           </p>

@@ -22,26 +22,24 @@ export function Header({ store }: { store: Store }) {
   const pathname = usePathname();
   const b = `/${store.slug}`;
   const families = [
-    ["Shade Wall", `${b}#shade-wall`, "#A4133C"],
-    ["Lips", `${b}/collections/lips`, "#D90452"],
-    ["Complexion", `${b}/collections/complexion`, "#E8A87C"],
-    ["Eyes", `${b}/collections/eyes`, "#CDB4DB"],
-    ["Shop all", `${b}/shop`, "#FFF1E6"],
-    ["Journal", `${b}/journal`, "#FFB4A2"],
-    ["About", `${b}/about`, "#8E5A6B"],
-  ] as [string, string, string][];
+    ["Shade library", `${b}#shade-wall`],
+    ["Lips", `${b}/collections/lips`],
+    ["Complexion", `${b}/collections/complexion`],
+    ["Eyes", `${b}/collections/eyes`],
+    ["Shop all", `${b}/shop`],
+    ["Journal", `${b}/journal`],
+    ["About", `${b}/about`],
+  ] as [string, string][];
   return (
     <>
       <div className="announce">{store.announcement}</div>
       <header className="header vv-header">
         <div className="wrap header-in">
           <button className="icon-btn burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? I.close : I.menu}</button>
-          <Link className="logo vv-logo" href={b}>VELVETINE<span>matte lip studio</span></Link>
+          <Link className="logo vv-logo" href={b}>VELVETINE<span>colour, considered</span></Link>
           <nav className="nav vv-nav" aria-label="Primary">
-            {families.map(([t, h, c]) => (
-              <Link key={h} className={`navlink ${pathname === h ? "active" : ""}`} href={h}>
-                <i style={{ background: c }} aria-hidden="true" />{t}
-              </Link>
+            {families.map(([t, h]) => (
+              <Link key={h} className={`navlink ${pathname === h ? "active" : ""}`} href={h}>{t}</Link>
             ))}
           </nav>
           <div className="header-icons">
@@ -51,7 +49,7 @@ export function Header({ store }: { store: Store }) {
           </div>
         </div>
         <div className={`wrap mobile-nav ${open ? "open" : ""}`}>
-          {families.map(([t, h, c]) => <Link key={h} className="navlink" href={h} onClick={() => setOpen(false)}><i style={{ background: c }} aria-hidden="true" />{t}</Link>)}
+          {families.map(([t, h]) => <Link key={h} className="navlink" href={h} onClick={() => setOpen(false)}>{t}</Link>)}
           <Link className="navlink" href={`${b}/faq`} onClick={() => setOpen(false)}>FAQ</Link>
           <Link className="navlink" href={`${b}/contact`} onClick={() => setOpen(false)}>Contact</Link>
         </div>
@@ -182,7 +180,7 @@ export function Footer({ store }: { store: Store }) {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <Link className="logo vv-logo" href={b}>VELVETINE<span>pigment is the point</span></Link>
+            <Link className="logo vv-logo" href={b}>VELVETINE<span>colour, considered</span></Link>
             <p className="brand-blurb">{store.tagline}</p>
             <p className="brand-blurb">{store.contact.email}<br />{store.contact.phone}</p>
           </div>

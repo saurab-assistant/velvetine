@@ -4,18 +4,18 @@ export const velvetine: Store = {
   slug: "velvetine",
   brand: "Velvetine",
   industry: "Makeup & Beauty",
-  tagline: "Pigment is the point. Twenty-four shades, mixed backstage, matched to your skin.",
+  tagline: "Colour, considered. Twenty-four shades, matched to your skin.",
   announcement: "15% off first order · GLOW15 · free shipping over $50",
   promoCode: "GLOW15",
   promoPct: 15,
   freeShipOver: 50,
   shipFlat: 6,
   theme: {
-    bg: "#FFF1E6", surface: "#FFF8F1", ink: "#1E0F1A", muted: "#6E4257",
-    accent: "#A4133C", accentInk: "#FFF1E6", line: "#E8CDBD",
-    dark: "#1E0F1A", darkInk: "#FFF1E6",
-    fontDisplay: "syne", fontBody: "instrument", radius: "14px",
-    accentOnDark: "#FF8FAB", motion: "glam", imgFilter: "saturate(1.05) contrast(1.02)",
+    bg: "#FAF6F0", surface: "#FFFDF9", ink: "#24131E", muted: "#5F4753",
+    accent: "#8A1E3C", accentInk: "#FFFDF9", line: "#E4D6C9",
+    dark: "#24131E", darkInk: "#F5EDE3",
+    fontDisplay: "serif", fontBody: "instrument", radius: "4px",
+    accentOnDark: "#E8C4B0", motion: "calm", imgFilter: "none",
     hero: "poster", header: "bold", card: "soft", uppercase: false,
     marquee: ["24 lip shades, one wall", "Shade-match guarantee", "Free shipping over $50", "15% off with GLOW15", "Cruelty-free, always", "Refills for life"],
   },
@@ -25,8 +25,8 @@ export const velvetine: Store = {
     sub: "High-pigment lipstick, skin-true foundation and a palette built for real mornings — formulated to go on in minutes and stay put through the whole day.",
     cta: "Shop the edit",
     ctaHref: "/velvetine/shop",
-    image: "/img/vv-hero.webp",
-    image2: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80",
+    image: "/img/lx-hero.webp",
+    image2: "/img/lx-lips.webp",
   },
   story: {
     eyebrow: "Our story",
@@ -36,7 +36,7 @@ export const velvetine: Store = {
       "When we opened our own studio, we kept the backstage rule: every formula has to survive a full working day, photograph honestly in daylight, and come off without a fight at midnight. That means pigment loads most brands would call excessive, bases built on weightless gels rather than heavy waxes, and shade ranges tested on real skin in real light — never just on a lab bench.",
       "Today Velvetine is still independently owned, still mixed in small runs, and still tested first by the artists who asked for it. We would rather launch one perfect red than twelve almost-reds, and we would rather tell you a shade will not suit you than sell it to you twice.",
     ],
-    image: "/img/vv-atelier.webp",
+    image: "/img/lx-texture.webp",
     stats: [
       { value: "24", label: "Foundation matches: 8 depths × 3 undertones" },
       { value: "12h", label: "Wear-tested colour, no touch-ups" },
@@ -59,13 +59,13 @@ export const velvetine: Store = {
       slug: "lips",
       name: "Lips",
       tagline: "Lipstick, gloss and liner in shades mixed like paint, not guessed like trends.",
-      image: "/img/vv-lips.webp",
+      image: "/img/lx-lips.webp",
     },
     {
       slug: "complexion",
       name: "Complexion",
       tagline: "Foundation, primer, blush and setting spray for skin that still looks like skin.",
-      image: "/img/vv-foundation.webp",
+      image: "/img/lx-foundation.webp",
     },
     {
       slug: "eyes",
@@ -88,8 +88,8 @@ export const velvetine: Store = {
       description: "Our founding formula: a pigment-dense matte lipstick suspended in a conditioning gel so it glides on like a balm and sets to a soft-focus velvet. It holds through coffee, lunch and the commute home, then removes cleanly with any oil cleanser. The weighted metal case is refillable for life.",
       details: ["Full opacity in a single swipe", "12-hour wear, transfer-resistant once set", "Conditioning gel base — no tight, dry finish", "Refillable weighted case; refills $22"],
       images: [
-        "/img/vv-lipstick.webp",
-        "/img/vv-lips.webp",
+        "/img/lx-hero.webp",
+        "/img/lx-lips.webp",
       ],
       variants: [
         { name: "Shade", options: ["01 Velvet Crush", "02 Cherry Veil", "03 Berry Riot", "04 Wine Cellar", "05 Black Fig", "06 Pulp Fiction", "07 Orchid Haze", "08 Plum Noir", "09 Magenta Mood", "10 Rebel Rose", "11 Petal Push", "12 Rosewood", "13 Coral Kiss", "14 Pink Noise", "15 Mauve Drama", "16 Soft Focus", "17 Nude Attitude", "18 Bare Silk", "19 Toffee Talk", "20 Espresso", "21 Smoked Plum", "22 Curtain Call", "23 Fig Jam", "24 Terracotta"] },
@@ -110,7 +110,7 @@ export const velvetine: Store = {
       description: "A serum-weight foundation with a flexible film that moves with your face instead of settling into it. Eight depths across warm, cool and olive undertones — 24 shade matches, each wear-tested in daylight and flash. Build from sheer to full without the mask effect — it layers over itself, not against itself.",
       details: ["8 depths × 3 undertones = 24 shade matches", "Medium coverage, builds to full", "Dewy-natural finish, never greasy", "Glass bottle with metered pump, 30ml"],
       images: [
-        "/img/vv-foundation.webp",
+        "/img/lx-foundation.webp",
         "/img/vv-swatch-arm.webp",
       ],
       variants: [
@@ -133,7 +133,7 @@ export const velvetine: Store = {
       details: ["Cream-to-powder, zero fallout", "Blends over liquid or powder base", "Sheer-buildable pigment", "Mirror compact, 5g"],
       images: [
         "/img/vv-blush.webp",
-        "/img/vv-pigment.webp",
+        "/img/lx-texture.webp",
       ],
       variants: [
         { name: "Shade", options: ["First Blush", "Apricot Hour", "Berry Weather", "Toasted Rose"] },
@@ -155,7 +155,7 @@ export const velvetine: Store = {
       details: ["Tubing formula — smudge- and flake-proof", "Curved brush lifts from the root", "Removes with warm water only", "Ophthalmologist reviewed for contact-lens wearers"],
       images: [
         "/img/vv-mascara.webp",
-        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80",
+        "/img/vv-palette.webp",
       ],
       variants: [
         { name: "Shade", options: ["Ink Black", "Espresso Brown", "Burgundy"] },
@@ -176,7 +176,7 @@ export const velvetine: Store = {
       details: ["12 shades: 7 matte, 4 satin, 1 shimmer", "Minimal fallout, maximum blend", "Refillable pans, $9 each", "Full-size mirror, magnetic closure"],
       images: [
         "/img/vv-palette.webp",
-        "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=80",
+        "/img/lx-texture.webp",
       ],
       variants: [
         { name: "Shade", options: ["Warm Dressing Room", "Cool Dressing Room", "Rose Dressing Room"] },
@@ -196,7 +196,7 @@ export const velvetine: Store = {
       details: ["High shine, zero stickiness", "Conditioning gel-oil base", "Sheer tint — layers over lipstick", "Doe-foot applicator, 6ml"],
       images: [
         "/img/vv-gloss.webp",
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80",
+        "/img/lx-lips.webp",
       ],
       variants: [
         { name: "Shade", options: ["Clear Glass", "Rosewater", "Honey Drip", "Black Cherry"] },
@@ -216,7 +216,7 @@ export const velvetine: Store = {
       details: ["Precision brush tip, no fraying", "Matte black that stays black", "Waterproof once set", "Removes with oil cleanser"],
       images: [
         "/img/vv-liner.webp",
-        "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=1200&q=80",
+        "/img/vv-liner.webp",
       ],
       variants: [
         { name: "Shade", options: ["Ink Black", "Deep Plum", "Forest"] },
@@ -235,8 +235,8 @@ export const velvetine: Store = {
       description: "Canvas Grip is the step our artists never skip: a weightless gel that smooths the look of pores and fine texture, then holds foundation in place through heat, humidity and long days. It wears invisibly on its own for no-makeup days, and never pills under sunscreen or moisturiser.",
       details: ["Gripping gel — makeup anchors, not slides", "Soft-focus finish over pores and texture", "No pilling under skincare or SPF", "Airless pump, 30ml"],
       images: [
-        "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1200&q=80",
+        "/img/complexion.webp",
+        "/img/lx-foundation.webp",
       ],
       variants: [
         { name: "Size", options: ["30ml", "15ml travel"] },
@@ -257,8 +257,8 @@ export const velvetine: Store = {
       description: "Final Curtain mists so finely it never spots or disturbs makeup — it simply melts every layer together so skin looks like skin again, then sets it for the day. Use it before powder to extend wear, after to remove the powdery finish, or at 4pm to revive a look before the evening.",
       details: ["Ultra-fine, non-spotting mister", "Melts powder into a skin-like finish", "Extends wear up to 12 hours", "100ml bottle, roughly 400 mists"],
       images: [
-        "https://images.pexels.com/photos/3762634/pexels-photo-3762634.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "https://images.unsplash.com/photo-1500840216050-6ffa99d75160?auto=format&fit=crop&w=1200&q=80",
+        "/img/vv-gloss.webp",
+        "/img/lx-texture.webp",
       ],
       variants: [
         { name: "Size", options: ["100ml", "50ml travel"] },
@@ -277,8 +277,8 @@ export const velvetine: Store = {
       description: "Brow Sculpt's 1.5mm tip draws strokes fine enough to pass for individual hairs, in a wax-gel formula that deposits colour without shine or smearing. The spoolie on the other end is genuinely good — firm enough to blend, soft enough not to erase your work.",
       details: ["1.5mm micro tip for hair-like strokes", "Matte, smudge-resistant finish", "Built-in spoolie brush", "Six shades, cool to warm"],
       images: [
-        "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=1200&q=80",
+        "/img/vv-liner.webp",
+        "/img/vv-mascara.webp",
       ],
       variants: [
         { name: "Shade", options: ["Ash Blonde", "Taupe", "Soft Brown", "Dark Brown", "Espresso", "Auburn"] },
@@ -292,7 +292,7 @@ export const velvetine: Store = {
       slug: "find-your-undertone",
       title: "Warm, cool or olive? Finding your undertone without the guesswork",
       excerpt: "The vein test lies, jewellery tests flatter no one. Here is how our artists actually match foundation — in daylight, in three minutes.",
-      image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/vv-swatch-arm.webp",
       date: "2026-11-18",
       readMins: 5,
       body: [
@@ -306,7 +306,7 @@ export const velvetine: Store = {
       slug: "five-minute-face",
       title: "The five-minute face our artists do on themselves",
       excerpt: "No contour, no twelve-step routine. Four products, one brush, and the order of operations that makes it look like you tried harder than you did.",
-      image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/lx-foundation.webp",
       date: "2026-11-02",
       readMins: 4,
       body: [
@@ -321,7 +321,7 @@ export const velvetine: Store = {
       slug: "red-lipstick-guide",
       title: "How to choose a red lipstick you will actually wear",
       excerpt: "Blue-red, orange-red, brick, berry — the difference is undertone, and the right one makes your teeth look whiter and your skin look awake.",
-      image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1200&q=80",
+      image: "/img/lx-lips.webp",
       date: "2026-10-21",
       readMins: 6,
       body: [

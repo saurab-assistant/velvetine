@@ -88,7 +88,7 @@ export function ProductCard({ store, product, delay = 0 }: { store: Store; produ
             <p className="cat">{store.collections.find(c => c.slug === product.collection)?.name || product.collection}{shadeVariant ? ` · ${shadeVariant.options.length} shades` : ""}</p>
             <h3><Link href={`/${store.slug}/products/${product.slug}`}>{product.name}</Link></h3>
             {product.slug === "velvet-matte-lipstick"
-              ? <><ShadeDots shades={LIP_SHADES} label="24 lip shades on the Shade Wall" /><p className="vv-card-shades">09 Magenta Mood · 22 Curtain Call · 08 Plum Noir +21</p></>
+              ? <><ShadeDots shades={LIP_SHADES} label="24 lip shades in the shade library" /><p className="vv-card-shades">09 Magenta Mood · 22 Curtain Call · 08 Plum Noir +21</p></>
               : shadeVariant && <p className="vv-card-shades">{shadeVariant.options.slice(0, 3).join(" · ")}{shadeVariant.options.length > 3 ? ` +${shadeVariant.options.length - 3}` : ""}</p>}
             <p className="rating" aria-label={`Rated ${product.rating} of 5`}>{stars(product.rating)} <span>{product.rating} ({product.reviews})</span></p>
             {line && <p className="vv-profile-line">{line}</p>}
@@ -131,7 +131,7 @@ export function ShopGrid({ store, products, showCollections = true }: { store: S
         <p className="vv-shop-profile" role="status">
           <span className="vv-add-dot" style={{ background: shade.hex }} aria-hidden="true" />
           Shopping for your shade — <b>{shade.no} {shade.name}</b>. Cards below are restated for your tone and undertone.
-          <Link href={`/${store.slug}#shade-wall`}>Adjust on the Shade Wall →</Link>
+          <Link href={`/${store.slug}#shade-wall`}>Adjust in the shade library</Link>
         </p>
       )}
       <button className="vv-filter-toggle" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>

@@ -115,7 +115,7 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
                     </button>
                   ))}
                 </div>
-                <p className="vv-strip-label">On <b>{SKIN_TONES[profile.tone].label}</b> skin — tap to change tone. <Link href={`/${store.slug}#shade-wall`}>Open the Shade Wall →</Link></p>
+                <p className="vv-strip-label">On <b>{SKIN_TONES[profile.tone].label}</b> skin — tap to change tone. <Link href={`/${store.slug}#shade-wall`}>Open the shade library</Link></p>
               </>
             ) : (
               <div className="opts">{v.options.map(o => (
