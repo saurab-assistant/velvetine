@@ -20,6 +20,14 @@ export function Header({ store }: { store: Store }) {
   const { count, setDrawerOpen, wishlist } = useCart();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    // Hysteresis: condensing shortens the page, so on/off use different thresholds.
+    const on = () => setScrolled(s => (s ? window.scrollY > 8 : window.scrollY > 72));
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   const b = `/${store.slug}`;
   const families = [
     ["Shade library", `${b}#shade-wall`],
@@ -33,7 +41,7 @@ export function Header({ store }: { store: Store }) {
   return (
     <>
       <div className="announce">{store.announcement}</div>
-      <header className="header vv-header">
+      <header className={`header vv-header ${scrolled ? "scrolled" : ""}`}>
         <div className="wrap header-in">
           <button className="icon-btn burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? I.close : I.menu}</button>
           <Link className="logo vv-logo" href={b}>VELVETINE<span>colour, considered</span></Link>
@@ -66,7 +74,7 @@ export function CartDrawer({ store }: { store: Store }) {
   const drawerRef = useRef<HTMLElement>(null);
   const invoker = useRef<Element | null>(null);
 
-  const close = () => { setClosing(true); setTimeout(() => { setDrawerOpen(false); setClosing(false); }, 260); };
+  const close = () => { setClosing(true); setTimeout(() => { setDrawerOpen(false); setClosing(false); }, 380); };
 
   useEffect(() => {
     if (!drawerOpen) return;

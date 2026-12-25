@@ -6,7 +6,7 @@ import { LIP_SHADES } from "../lib/shades-data";
 import { ShadeWall } from "./shade-wall";
 import { ProductCard } from "./product";
 import { Newsletter } from "./forms";
-import { Reveal } from "./ui";
+import { Parallax, Reveal } from "./ui";
 
 /* Velvetine — colour, considered.
    Boutique pacing: one product as a jewel, editorial space, the shade
@@ -20,52 +20,60 @@ export function StoreHome({ store }: { store: Store }) {
 
   return (
     <div className="vv">
-      {/* Hero — a single lipstick, given room */}
+      {/* Hero — edge to edge: porcelain copy, one lipstick, the headline crossing into the light */}
       <section className="vv-hero">
         <div className="vv-hero-copy">
-          <p className="vv-kicker">Velvetine · Matte lip studio</p>
-          <h1 className="vv-h1">Colour,<br /><em>considered.</em></h1>
-          <p className="vv-hero-sub">
-            Velvet matte lipstick in twenty-four shades, each mixed to sit
-            beautifully on real skin — and matched to your tone and undertone,
-            not to a trend cycle.
+          <p className="vv-kicker vv-rise d1">Velvetine · Matte lip studio</p>
+          <h1 className="vv-h1">
+            <span className="vv-line"><span>Colour,</span></span>{" "}
+            <span className="vv-line vv-line-2"><span><em>considered.</em></span></span>
+          </h1>
+          <p className="vv-hero-sub vv-rise d2">
+            Velvet matte lipstick in twenty-four shades, each matched to your
+            tone and undertone — not to a trend cycle.
           </p>
-          <div className="vv-hero-ctas">
+          <div className="vv-hero-ctas vv-rise d3">
             <Link className="vv-btn solid" href={`${b}/products/velvet-matte-lipstick`}>Shop the lipstick</Link>
             <a className="vv-textlink" href="#shade-wall">Find your shade</a>
           </div>
-          <ul className="vv-hero-proof">
+          <ul className="vv-hero-proof vv-rise d4">
             <li>24 shades</li>
             <li>12-hour wear</li>
             <li>30-day shade exchange</li>
           </ul>
         </div>
         <figure className="vv-hero-media">
-          <Image src="/img/lx-hero.webp" alt="Velvet Matte Lipstick in rosewood plum, standing in soft window light on ivory stone" fill priority sizes="(max-width:900px) 100vw, 46vw" />
-          <figcaption className="vv-hero-chip">
-            Velvet Matte Lipstick — 12 Rosewood · {money(lipstick.price)}
-          </figcaption>
+          <Parallax>
+            <Image src="/img/lx-hero.webp" alt="Velvet Matte Lipstick in rosewood plum, standing in soft window light on ivory stone" fill priority sizes="(max-width:900px) 100vw, 60vw" />
+          </Parallax>
+          <figcaption className="vv-hero-caption">N°12 Rosewood</figcaption>
         </figure>
       </section>
 
-      {/* Editorial statement */}
-      <section className="vv-statement wrap">
-        <Reveal>
-          <p className="vv-statement-line">
-            We would rather make one perfect red than twelve almost-reds —
-            and rather tell you a shade will not suit you than sell it to you twice.
-          </p>
-          <p className="vv-statement-sign">The Velvetine studio</p>
-        </Reveal>
-      </section>
-
-      {/* Bestsellers */}
+      {/* Bestsellers — one lead, three in its orbit */}
       <section className="section wrap vv-best">
         <div className="section-head">
           <div><p className="vv-kicker">The collection</p><h2 className="vv-h2">Most worn, <em>most loved.</em></h2></div>
           <Link className="link-arrow" href={`${b}/shop`}>Shop all ten</Link>
         </div>
-        <div className="grid-products">{best.map((p, i) => <ProductCard key={p.slug} store={store} product={p} delay={i * 60} />)}</div>
+        <div className="vv-best-grid">{best.map((p, i) => (
+          <ProductCard key={p.slug} store={store} product={p} delay={i * 90} editorial
+            sizes={i === 0 ? "(max-width:1080px) 100vw, 50vw" : "(max-width:1080px) 50vw, 25vw"} />
+        ))}</div>
+      </section>
+
+      {/* Editorial moment — the studio statement, full bleed */}
+      <section className="vv-editorial" aria-label="From the Velvetine studio">
+        <Parallax amount={0.07}>
+          <Image src="/img/lx-lips.webp" alt="Close view of lips wearing muted rosewood Velvet Matte lipstick" fill sizes="100vw" />
+        </Parallax>
+        <div className="wrap vv-editorial-copy">
+          <Reveal>
+            <p className="vv-editorial-line">We would rather make one perfect red than twelve almost-reds.</p>
+            <p className="vv-editorial-sub">And rather tell you a shade will not suit you than sell it to you twice.</p>
+            <p className="vv-editorial-sign">The Velvetine studio</p>
+          </Reveal>
+        </div>
       </section>
 
       {/* Shade library — quiet service, below the product */}
@@ -78,7 +86,7 @@ export function StoreHome({ store }: { store: Store }) {
         </div>
         <div className="vv-finishes">
           <Reveal><Link className="vv-finish" href={`${b}/collections/lips`}>
-            <span className="vv-finish-media"><Image src="/img/lx-lips.webp" alt="Lips wearing muted rosewood Velvet Matte lipstick" fill sizes="(max-width:900px) 100vw, 33vw" /></span>
+            <span className="vv-finish-media"><Image src="/img/vv-lipstick.webp" alt="Three Velvet Matte lipsticks standing in warm light" fill sizes="(max-width:900px) 100vw, 33vw" /></span>
             <span className="vv-finish-copy"><small>Finish 01</small><strong>Velvet matte</strong><span>One swipe, opaque, cushioned — never cracking. From {money(32)}.</span><em>Shop lips</em></span>
           </Link></Reveal>
           <Reveal delay={80}><Link className="vv-finish" href={`${b}/products/glasshouse-lip-gloss`}>
@@ -143,7 +151,7 @@ export function StoreHome({ store }: { store: Store }) {
           <div><p className="vv-kicker">The Dressing Room Letter</p><h2 className="vv-h2">Notes on <em>colour.</em></h2></div>
           <Link className="link-arrow" href={`${b}/journal`}>All stories</Link>
         </div>
-        <div className="grid-3">
+        <div className="grid-3 vv-journal">
           {store.articles.map((a, i) => (
             <Reveal key={a.slug} delay={i * 70}><article className="article-card">
               <Link href={`${b}/journal/${a.slug}`}><div className="card-img">

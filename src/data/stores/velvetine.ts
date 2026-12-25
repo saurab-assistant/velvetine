@@ -5,7 +5,7 @@ export const velvetine: Store = {
   brand: "Velvetine",
   industry: "Makeup & Beauty",
   tagline: "Colour, considered. Twenty-four shades, matched to your skin.",
-  announcement: "15% off first order · GLOW15 · free shipping over $50",
+  announcement: "Complimentary shade exchange · Free shipping over $50",
   promoCode: "GLOW15",
   promoPct: 15,
   freeShipOver: 50,
@@ -292,7 +292,7 @@ export const velvetine: Store = {
       slug: "find-your-undertone",
       title: "Warm, cool or olive? Finding your undertone without the guesswork",
       excerpt: "The vein test lies, jewellery tests flatter no one. Here is how our artists actually match foundation — in daylight, in three minutes.",
-      image: "/img/vv-swatch-arm.webp",
+      image: "/img/vv-foundation.webp",
       date: "2026-11-18",
       readMins: 5,
       body: [
@@ -306,7 +306,7 @@ export const velvetine: Store = {
       slug: "five-minute-face",
       title: "The five-minute face our artists do on themselves",
       excerpt: "No contour, no twelve-step routine. Four products, one brush, and the order of operations that makes it look like you tried harder than you did.",
-      image: "/img/lx-foundation.webp",
+      image: "/img/vv-mascara.webp",
       date: "2026-11-02",
       readMins: 4,
       body: [

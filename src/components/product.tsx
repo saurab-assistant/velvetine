@@ -14,7 +14,11 @@ import { ShadeDots } from "./shade-wall";
 const needsChoice = (p: Product) =>
   p.variants.some(v => v.options.length > 1 && /size|shade|ring|fit|length/i.test(v.name));
 
-export function ProductCard({ store, product, delay = 0 }: { store: Store; product: Product; delay?: number }) {
+export function ProductCard({ store, product, delay = 0, editorial = false, sizes = "(max-width:720px) 50vw, 33vw" }: {
+  store: Store; product: Product; delay?: number;
+  /** Home page treatment: name, one quiet line, price. */
+  editorial?: boolean; sizes?: string;
+}) {
   const { add, toggleWish, isWished, showToast } = useCart();
   const { profile } = useShade();
   const line = profileLine(product.slug, profile);
@@ -46,13 +50,12 @@ export function ProductCard({ store, product, delay = 0 }: { store: Store; produ
 
   return (
     <Reveal delay={delay}>
-      <article ref={cardRef} className={`card vv-card ${store.theme.card}`}>
+      <article ref={cardRef} className={`card vv-card ${store.theme.card} ${editorial ? "vv-card-editorial" : ""}`}>
         <div className="card-img">
           <Link href={`/${store.slug}/products/${product.slug}`} aria-label={product.name}>
-            <Image className="img-a" src={product.images[0]} alt={product.name} fill sizes="(max-width:720px) 50vw, 25vw" />
-            {product.images[1] && <Image className="img-b" src={product.images[1]} alt="" fill sizes="(max-width:720px) 50vw, 25vw" aria-hidden="true" />}
+            <Image className="img-a" src={product.images[0]} alt={product.name} fill sizes={sizes} />
+            {product.images[1] && <Image className="img-b" src={product.images[1]} alt="" fill sizes={sizes} aria-hidden="true" />}
           </Link>
-          {product.badge && <span className="badge">{product.badge}</span>}
           <button className={`wish ${wished ? "on" : ""}`} aria-label={wished ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`} aria-pressed={wished}
             onClick={() => { toggleWish(product.slug); showToast(wished ? "Removed from wishlist" : "Saved to wishlist"); }}>
             <svg key={String(wished)} className="heart" width="18" height="18" viewBox="0 0 24 24" fill={wished ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2Z" /></svg>
@@ -85,15 +88,21 @@ export function ProductCard({ store, product, delay = 0 }: { store: Store; produ
         </div>
         <div className="card-body">
           <div>
+            {editorial ? (<>
+              <h3><Link href={`/${store.slug}/products/${product.slug}`}>{product.name}</Link></h3>
+              <p className="vv-card-line">{product.short}</p>
+            </>) : (<>
+            {product.badge && <p className="vv-card-badge">{product.badge}</p>}
             <p className="cat">{store.collections.find(c => c.slug === product.collection)?.name || product.collection}{shadeVariant ? ` · ${shadeVariant.options.length} shades` : ""}</p>
             <h3><Link href={`/${store.slug}/products/${product.slug}`}>{product.name}</Link></h3>
             {product.slug === "velvet-matte-lipstick"
               ? <><ShadeDots shades={LIP_SHADES} label="24 lip shades in the shade library" /><p className="vv-card-shades">09 Magenta Mood · 22 Curtain Call · 08 Plum Noir +21</p></>
               : shadeVariant && <p className="vv-card-shades">{shadeVariant.options.slice(0, 3).join(" · ")}{shadeVariant.options.length > 3 ? ` +${shadeVariant.options.length - 3}` : ""}</p>}
             <p className="rating" aria-label={`Rated ${product.rating} of 5`}>{stars(product.rating)} <span>{product.rating} ({product.reviews})</span></p>
+            </>)}
             {line && <p className="vv-profile-line">{line}</p>}
           </div>
-          <p className="price">{product.compareAt && <s>{money(product.compareAt)}</s>}{money(product.price)}</p>
+          <p className="price">{!editorial && product.compareAt && <s>{money(product.compareAt)}</s>}{money(product.price)}</p>
         </div>
       </article>
     </Reveal>
@@ -144,25 +153,25 @@ export function ShopGrid({ store, products, showCollections = true }: { store: S
             <button key={f} className={`chip ${facet === f ? "on" : ""}`} aria-pressed={facet === f} onClick={() => setFacet(f)}>{f}</button>
           ))}
         </div>
-        <div style={{ display: "flex", gap: ".8rem", flexWrap: "wrap", alignItems: "center" }}>
+        <div className="vv-selects">
           {showCollections && (
-            <label className="muted" style={{ fontSize: ".88rem" }}>Collection{" "}
+            <label><span>Collection</span>
               <select className="select" value={collection} onChange={e => setCollection(e.target.value)} aria-label="Filter by collection">
                 <option value="All">All collections</option>
                 {store.collections.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
               </select></label>
           )}
-          <label className="muted" style={{ fontSize: ".88rem" }}>Sort{" "}
+          <label><span>Sort</span>
             <select className="select" value={sort} onChange={e => setSort(e.target.value as Sort)} aria-label="Sort products">
               <option value="featured">Featured</option><option value="price-asc">Price: low to high</option>
               <option value="price-desc">Price: high to low</option><option value="rating">Top rated</option><option value="name">Name A–Z</option>
             </select></label>
         </div>
       </div>
-      <div style={{ display: "flex", gap: "1.2rem", alignItems: "center", flexWrap: "wrap", marginBottom: "2rem" }}>
-        <label style={{ fontSize: ".9rem", fontWeight: 600 }}>Max price: {money(maxPrice)}{" "}
+      <div className="vv-shop-meta">
+        <label className="vv-price-filter"><span>Up to {money(maxPrice)}</span>
           <input type="range" min={min} max={cap} step={Math.max(1, Math.round((cap - min) / 40))} value={maxPrice}
-            onChange={e => setMaxPrice(Number(e.target.value))} aria-label="Maximum price" style={{ verticalAlign: "middle", accentColor: "var(--accent)" }} />
+            onChange={e => setMaxPrice(Number(e.target.value))} aria-label="Maximum price" />
         </label>
         <span className="muted" role="status">{list.length} of {products.length} products</span>
         {(facet !== "All" || collection !== "All" || maxPrice < cap) && <button className="link-arrow" onClick={reset}>Clear filters</button>}
@@ -172,7 +181,7 @@ export function ShopGrid({ store, products, showCollections = true }: { store: S
         <div className="empty"><h3>Nothing matches those filters</h3><p>Try widening the price or clearing a filter.</p>
           <p style={{ marginTop: "1.4rem" }}><button className="btn" onClick={reset}>Clear all filters</button></p></div>
       ) : (
-        <div className="grid-products grid-anim" key={gridKey}>{list.map((p, i) => <ProductCard key={p.slug} store={store} product={p} delay={Math.min(i, 7) * 45} />)}</div>
+        <div className="grid-products vv-shop-grid grid-anim" key={gridKey}>{list.map((p, i) => <ProductCard key={p.slug} store={store} product={p} delay={Math.min(i, 7) * 45} />)}</div>
       )}
     </div>
   );

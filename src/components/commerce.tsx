@@ -7,6 +7,7 @@ import { useCart } from "../lib/cart";
 import { money, stars } from "../lib/format";
 import { variantPrice } from "../lib/pricing";
 import { ProductCard } from "./product";
+import { SkinBar } from "./shade-wall";
 import { LIP_SHADES, SKIN_TONES, readsOn, shadeLabel, tileInk, useShade } from "../lib/shades";
 
 
@@ -15,7 +16,7 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
   const { profile, update, shade: profileShade } = useShade();
   const [img, setImg] = useState(0);
   const [qty, setQtyLocal] = useState(1);
-  const [sel, setSel] = useState<string[]>(product.variants.map(v => product.slug === "velvet-matte-lipstick" && v.name === "Shade" ? "09 Magenta Mood" : v.options[0]));
+  const [sel, setSel] = useState<string[]>(product.variants.map(v => product.slug === "velvet-matte-lipstick" && v.name === "Shade" ? "12 Rosewood" : v.options[0]));
   const [profileApplied, setProfileApplied] = useState(false);
   useEffect(() => {
     if (profileApplied || !profile.set) return;
@@ -43,7 +44,7 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
 
   useEffect(() => {
     const el = buyRef.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting), { threshold: 0 });
+    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
     io.observe(el); return () => io.disconnect();
   }, []);
 
@@ -54,7 +55,7 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
 
   return (
     <div className="pdp">
-      <div>
+      <div className="vv-gallery">
         <div className={`gallery-main ${zoom ? "zooming" : ""}`}
           onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); setOrigin(`${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`); }}
           onMouseEnter={() => { if (window.matchMedia("(hover:hover)").matches) setZoom(true); }}
@@ -62,9 +63,8 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
           onTouchStart={e => { touchX.current = e.touches[0].clientX; }}
           onTouchEnd={e => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; if (Math.abs(dx) > 42) step(dx < 0 ? 1 : -1); touchX.current = null; }}>
           {product.images.map((src, i) => (
-            <Image key={src + i} className={`gal-img ${i === img ? "on" : ""}`} src={src} alt={i === img ? `${product.name} — view ${i + 1}` : ""} fill sizes="(max-width:900px) 92vw, 50vw" priority={i === 0} style={{ transformOrigin: origin }} aria-hidden={i !== img} />
+            <Image key={src + i} className={`gal-img ${i === img ? "on" : ""}`} src={src} alt={i === img ? `${product.name} — view ${i + 1}` : ""} fill sizes="(max-width:900px) 100vw, 58vw" priority={i === 0} style={{ transformOrigin: origin }} aria-hidden={i !== img} />
           ))}
-          {product.badge && <span className="badge gal-badge">{product.badge}</span>}
           {n > 1 && <>
             <button className="gal-arrow prev" aria-label="Previous image" onClick={() => step(-1)}>‹</button>
             <button className="gal-arrow next" aria-label="Next image" onClick={() => step(1)}>›</button>
@@ -80,10 +80,10 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
       </div>
       <div className="pdp-info">
         <p className="crumbs"><Link href={`/${store.slug}`}>Home</Link> / <Link href={`/${store.slug}/shop`}>Shop</Link> / <Link href={`/${store.slug}/collections/${product.collection}`}>{store.collections.find(c => c.slug === product.collection)?.name || product.collection}</Link> / {product.name}</p>
+        {product.badge && <p className="vv-card-badge">{product.badge}</p>}
         <h1 className="display">{product.name}</h1>
         <p className="rating">{stars(product.rating)} <span>{product.rating} · <a className="link-arrow" href="#reviews">{product.reviews} reviews</a></span></p>
-        <p className="price" style={{ marginTop: ".8rem" }} aria-live="polite">{comparePrice && <s>{money(comparePrice)}</s>}<span key={unitPrice} className="price-tick">{money(unitPrice)}</span>
-          {comparePrice && <span style={{ color: "var(--accent)", fontSize: ".95rem", marginLeft: ".6rem" }}>Save {money(comparePrice - unitPrice)}</span>}</p>
+        <p className="price" style={{ marginTop: ".8rem" }} aria-live="polite">{comparePrice && <s>{money(comparePrice)}</s>}<span key={unitPrice} className="price-tick">{money(unitPrice)}</span></p>
         <p className="desc">{product.description}</p>
         {product.stock === "low" && <p className="stock-low">● Low stock — order soon to avoid disappointment</p>}
         {product.variants.map((v, vi) => (
@@ -106,15 +106,8 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
                   {(() => { const sh = LIP_SHADES.find(x => shadeLabel(x) === sel[vi]) || profileShade;
                     return <>{sh.note} <b>{readsOn(sh, SKIN_TONES[profile.tone])}</b> Finish: {sh.finish.toLowerCase()} · wear {sh.wear} · {sh.undertone} undertone.</>; })()}
                 </p>
-                <div className="vv-strip vv-strip-sm" aria-label="Your skin tone">
-                  {SKIN_TONES.map((t, i) => (
-                    <button key={t.label} className={`vv-tone ${i === profile.tone ? "on" : ""}`}
-                      style={{ background: t.hex }} aria-pressed={i === profile.tone}
-                      aria-label={`Skin tone ${t.label}`} onClick={() => update({ tone: i })}>
-                      <i style={{ background: (LIP_SHADES.find(x => shadeLabel(x) === sel[vi]) || profileShade).hex }} aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
+                <SkinBar small tone={profile.tone} onTone={i => update({ tone: i })}
+                  hex={(LIP_SHADES.find(x => shadeLabel(x) === sel[vi]) || profileShade).hex} />
                 <p className="vv-strip-label">On <b>{SKIN_TONES[profile.tone].label}</b> skin — tap to change tone. <Link href={`/${store.slug}#shade-wall`}>Open the shade library</Link></p>
               </>
             ) : (
@@ -138,11 +131,12 @@ export function PdpBuy({ store, product }: { store: Store; product: Product }) {
             <svg key={String(wished)} className="heart" width="20" height="20" viewBox="0 0 24 24" fill={wished ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3 3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1 2.5 0 4.7 1.9 4.7 4.8 0 3.9-3.5 7.2-8.5 11.2Z" /></svg>
           </button>
         </div>
-        <div className="trust">
-          <div><b>Free shipping</b>Orders over {money(store.freeShipOver)} · arrives in 3–5 business days</div>
-          <div><b>Shade-match guarantee</b>Lipstick exchange within 30 days, even opened; foundation sample vial in every order</div>
-          <div><b>Secure checkout</b>Demo checkout, no real charge</div>
-        </div>
+        <dl className="trust vv-service">
+          <div><dt>Shade exchange</dt><dd>Lipstick within 30 days, even opened</dd></div>
+          <div><dt>Sample vial</dt><dd>Included with every foundation order</dd></div>
+          <div><dt>Shipping</dt><dd>Free over {money(store.freeShipOver)}, arrives in 3–5 business days</dd></div>
+          <div><dt>Checkout</dt><dd>Demo checkout, no real charge</dd></div>
+        </dl>
         <ul className="details-list">{product.details.map(d => <li key={d}>{d}</li>)}</ul>
       </div>
       {showBar && <div className="sticky-atc show">

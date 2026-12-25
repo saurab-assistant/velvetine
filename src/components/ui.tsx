@@ -5,19 +5,55 @@ import Link from "next/link";
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);
+  const [shown, setShown] = useState(false);
   useEffect(() => {
     const el = ref.current; if (!el) return;
     // Content is visible by default (no-JS safe). Only hide-then-reveal
-    // elements that start below the fold once JS is running.
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) return;
+    // elements that start below the fold once JS is running, and never
+    // when motion is reduced or the observer is unavailable.
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.96) return;
     setArmed(true);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.05, rootMargin: "240px 0px 240px 0px" });
+    const show = () => setShown(true);
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { show(); io.disconnect(); } }, { threshold: 0, rootMargin: "320px 0px 320px 0px" });
     io.observe(el);
-    const fallback = setTimeout(() => el.classList.add("in"), 1600);
-    return () => { io.disconnect(); clearTimeout(fallback); };
+    // Fast scrolls and anchor jumps can skip observer frames; a passive
+    // scroll check guarantees nothing is ever left blank.
+    let raf = 0;
+    const check = () => { raf = 0; if (el.getBoundingClientRect().top < window.innerHeight + 320) show(); };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(check); };
+    window.addEventListener("scroll", queue, { passive: true });
+    const poll = setInterval(check, 700);
+    window.addEventListener("resize", queue);
+    // Keyboard focus can land inside before the scroll settles.
+    el.addEventListener("focusin", show);
+    return () => { io.disconnect(); clearInterval(poll); cancelAnimationFrame(raf); window.removeEventListener("scroll", queue); window.removeEventListener("resize", queue); el.removeEventListener("focusin", show); };
   }, []);
-  return <div ref={ref} className={`${armed ? "reveal" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+  return <div ref={ref} className={`${armed ? "reveal" : ""} ${shown ? "in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+}
+
+/** Slow drift for full-bleed imagery. Transform only; the layer is overscanned
+    in CSS (.vv-parallax) so an edge can never show. Off for reduced motion. */
+export function Parallax({ children, amount = 0.05 }: { children: ReactNode; amount?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current; const frame = el?.parentElement;
+    if (!el || !frame || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const r = frame.getBoundingClientRect(); const vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+      el.style.transform = `translate3d(0,${(-p * amount * r.height).toFixed(1)}px,0)`;
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    queue();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", queue); window.removeEventListener("resize", queue); };
+  }, [amount]);
+  return <div ref={ref} className="vv-parallax">{children}</div>;
 }
 
 export function Marquee({ items }: { items: string[] }) {

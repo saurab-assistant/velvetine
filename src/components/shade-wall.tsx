@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { PointerEvent, Ref, useMemo, useRef, useState } from "react";
 import { useCart } from "../lib/cart";
 import { money } from "../lib/format";
 import {
@@ -10,7 +10,7 @@ import {
 
 /* The Shade Wall — Velvetine's signature. Pick a pigment, scrub it across
    skin tones, set your undertone; the choice persists and restates cards/PDP.
-   Brand-led: big Syne shade names, pigment as the interface, quiet chrome. */
+   Kept as a quiet consultation counter: slender tiles, one large name. */
 
 export function ShadeWall({ price = 32 }: { price?: number }) {
   const { profile, update, shade } = useShade();
@@ -86,9 +86,8 @@ export function ShadeWall({ price = 32 }: { price?: number }) {
           </div>
 
           <aside className="vv-preview" aria-live="polite">
-            <div className="vv-preview-swatch" style={{ background: shade.hex }} aria-hidden="true">
-              <span className="vv-preview-no">{shade.no} / 24</span>
-            </div>
+            <div className="vv-preview-swatch" style={{ background: shade.hex }} aria-hidden="true" />
+            <p className="vv-preview-no">N°{shade.no} <span>of {LIP_SHADES.length}</span></p>
             <h3 className="vv-preview-name">{shade.name}</h3>
             <p className="vv-preview-note">{shade.note}</p>
             <dl className="vv-preview-meta">
@@ -101,18 +100,9 @@ export function ShadeWall({ price = 32 }: { price?: number }) {
             <p className="vv-strip-label">
               On skin — <b>{tone.label}</b> <span>(foundation depth {tone.depth})</span>
             </p>
-            <div className="vv-strip" ref={stripRef}
+            <SkinBar tone={profile.tone} hex={shade.hex} onTone={i => update({ tone: i })} barRef={stripRef}
               onPointerDown={e => { (e.target as HTMLElement).setPointerCapture?.(e.pointerId); scrubTo(e.clientX); }}
-              onPointerMove={e => { if (e.buttons) scrubTo(e.clientX); }}>
-              {SKIN_TONES.map((t, i) => (
-                <button key={t.label} className={`vv-tone ${i === profile.tone ? "on" : ""}`}
-                  style={{ background: t.hex }} aria-pressed={i === profile.tone}
-                  aria-label={`Skin tone ${t.label}`}
-                  onClick={() => update({ tone: i })}>
-                  <i style={{ background: shade.hex }} aria-hidden="true" />
-                </button>
-              ))}
-            </div>
+              onPointerMove={e => { if (e.buttons) scrubTo(e.clientX); }} />
             <input className="vv-scrub" type="range" min={0} max={SKIN_TONES.length - 1} step={1}
               value={profile.tone} aria-label="Scrub shade across skin tones"
               onChange={e => update({ tone: Number(e.target.value) })} />
@@ -146,6 +136,27 @@ export function ShadeWall({ price = 32 }: { price?: number }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** One continuous run of skin, fair to rich, with the shade drawn across it
+    and a hairline at the chosen tone. Each tone is still its own button. */
+export function SkinBar({ tone, hex, onTone, barRef, small = false, onPointerDown, onPointerMove }: {
+  tone: number; hex: string; onTone: (i: number) => void; barRef?: Ref<HTMLDivElement>; small?: boolean;
+  onPointerDown?: (e: PointerEvent<HTMLDivElement>) => void; onPointerMove?: (e: PointerEvent<HTMLDivElement>) => void;
+}) {
+  const at = (i: number) => `${((i + 0.5) / SKIN_TONES.length) * 100}%`;
+  return (
+    <div className={`vv-strip ${small ? "vv-strip-sm" : ""}`} ref={barRef} role="group" aria-label="Your skin tone"
+      style={{ background: `linear-gradient(90deg, ${SKIN_TONES.map((t, i) => `${t.hex} ${at(i)}`).join(", ")})` }}
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove}>
+      <span className="vv-strip-shade" style={{ background: hex }} aria-hidden="true" />
+      <span className="vv-strip-mark" style={{ left: at(tone) }} aria-hidden="true" />
+      {SKIN_TONES.map((t, i) => (
+        <button key={t.label} type="button" className={`vv-tone ${i === tone ? "on" : ""}`} aria-pressed={i === tone}
+          aria-label={`Skin tone ${t.label}`} onClick={() => onTone(i)} />
+      ))}
+    </div>
   );
 }
 

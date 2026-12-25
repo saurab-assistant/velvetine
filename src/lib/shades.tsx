@@ -5,7 +5,7 @@ export * from "./shades-data";
 
 /* ---------- persisted shade profile ---------- */
 export interface ShadeProfile { tone: number; undertone: Undertone; shadeNo: string; set: boolean }
-const DEFAULT: ShadeProfile = { tone: 3, undertone: "neutral", shadeNo: "09", set: false };
+const DEFAULT: ShadeProfile = { tone: 3, undertone: "neutral", shadeNo: "12", set: false };
 const KEY = "velvetine-shade-profile";
 
 interface Ctx { profile: ShadeProfile; update: (p: Partial<ShadeProfile>) => void; shade: Shade }
@@ -29,7 +29,7 @@ export function ShadeProvider({ children }: { children: ReactNode }) {
   }, []);
   const value = useMemo<Ctx>(() => ({
     profile, update,
-    shade: LIP_SHADES.find(s => s.no === profile.shadeNo) || LIP_SHADES[8],
+    shade: LIP_SHADES.find(s => s.no === profile.shadeNo) || LIP_SHADES[11],
   }), [profile, update]);
   return <ShadeCtx.Provider value={value}>{children}</ShadeCtx.Provider>;
 }
